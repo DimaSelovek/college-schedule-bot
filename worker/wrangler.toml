@@ -1,0 +1,29 @@
+name = "college-schedule-bot"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+# База D1 — id подставляется после `npx wrangler d1 create college-schedule`
+[[d1_databases]]
+binding = "DB"
+database_name = "college-schedule"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# Каждую минуту: утренняя рассылка по времени, которое выбрал каждый
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+# Часовой пояс колледжа в минутах от UTC (Иркутск = UTC+8)
+TZ_OFFSET = "480"
+
+[observability]
+enabled = true
+
+# Секреты (через `npx wrangler secret put`):
+#   BOT_TOKEN       — токен от @BotFather
+#   WEBHOOK_SECRET  — любая строка из A-Z a-z 0-9 _ - (16+ символов)
+
+# Бесплатный Workers AI — распознавание фото, если у Claude нет денег
+[ai]
+binding = "AI"

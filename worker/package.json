@@ -1,0 +1,18 @@
+{
+  "name": "college-schedule-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "db:init": "wrangler d1 execute college-schedule --remote --file=schema.sql",
+    "logs": "wrangler tail"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  },
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  }
+}
