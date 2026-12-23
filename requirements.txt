@@ -1,0 +1,5 @@
+aiogram==3.25.0
+anthropic>=2.6.0
+openpyxl
+apscheduler
+python-dotenv>=1.0
